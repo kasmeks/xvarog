@@ -33,6 +33,10 @@
 
       --h-pad:           80px;
       --nav-height:      85px;
+
+      /* Exhibitions spacing: change these two numbers */
+      --space-heading:   22px;  /* PRIOR heading -> first entry title (arrow 1) */
+      --space-entries:   25px;  /* photo -> next entry title (arrow 2) */
     }
 
     /* ─── Reset ─────────────────────────────────────────────── */
@@ -287,7 +291,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 0;
       color: var(--color-text-dark);
     }
 
@@ -295,6 +299,7 @@
       font-size: var(--fs-exh);
       font-weight: var(--fw-normal);
       line-height: 22px;
+      margin-bottom: var(--space-heading);
     }
 
     .exh-entry {
@@ -304,6 +309,8 @@
       min-width: 0;
       width: 100%;
     }
+
+    .exh-entry + .exh-entry { margin-top: var(--space-entries); }
 
     .exh-entry__text {
       display: flex;
@@ -344,6 +351,15 @@
       width: 100%;
       height: auto;
       display: block;
+    }
+
+    /* Single portrait photo (no landscape beside it): same width as the
+       portrait in a two-photo row (343/952 of the row, minus the 12px gap) */
+    @media (min-width: 769px) {
+      .exh-photo--portrait.exh-photo--single {
+        flex: none;
+        width: calc((100% - 12px) * 343 / 952);
+      }
     }
 
     /* Landscape: 4:3 image, flex weight 609 out of 952 total */
@@ -396,6 +412,8 @@
         --h-pad:      20px;
         --fs-footer:  11px;
         --nav-height: 65px;
+        --space-heading: 15px;
+        --space-entries: 20px;
       }
 
       .exhibitions {
@@ -415,9 +433,6 @@
         margin-bottom: 25px;
       }
 
-      .exh-prior {
-        gap: 8px;
-      }
 
       .exh-entry {
         gap: 16px;
@@ -535,15 +550,33 @@
       <!-- LEFT: Following (sticky on desktop) -->
       <section class="exh-following" aria-label="Upcoming exhibitions">
         <p class="exh-following__heading">FOLLOWING</p>
+        <!-- Future upcoming events go here:
         <div>
-          <p class="exh-following__event-name">Antwerp Jewellery Week</p>
-          <p class="exh-following__event-date">1–4 October 2026 (Antwerp, Belgium)</p>
+          <p class="exh-following__event-name">Event name</p>
+          <p class="exh-following__event-date">Dates (City, Country)</p>
         </div>
+        -->
       </section>
 
       <!-- RIGHT: Prior exhibitions -->
       <section class="exh-prior" aria-label="Past exhibitions">
         <p class="exh-prior__heading">PRIOR</p>
+
+        <!-- Entry: Antwerp Jewellery Week -->
+        <div class="exh-entry">
+          <div class="exh-entry__text">
+            <p class="exh-entry__title"><strong>Antwerp Jewellery Week</strong></p>
+            <p class="exh-entry__title">1–4 October 2026 (Antwerp, Belgium)</p>
+          </div>
+          <div class="exh-entry__photos">
+            <div class="exh-photo--portrait exh-photo--single">
+              <img
+                src="https://kasmeks.github.io/xvarog/images/exhibitions-antwerp-portrait.jpg"
+                alt="xvarog jewelry display at Antwerp Jewellery Week, Antwerp"
+              />
+            </div>
+          </div>
+        </div>
 
         <!-- Entry: AUTOR -->
         <div class="exh-entry">
