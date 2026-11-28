@@ -265,7 +265,7 @@
       top: calc(var(--nav-height) + 40px);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--space-heading);
       color: var(--color-text-dark);
     }
 
@@ -412,8 +412,9 @@
         --h-pad:      20px;
         --fs-footer:  11px;
         --nav-height: 65px;
-        --space-heading: 15px;
-        --space-entries: 20px;
+        --space-heading: 20px;
+        --space-entries: 27px;
+        --space-sections: 60px;  /* "–" under FOLLOWING -> PRIOR heading (phone only) */
       }
 
       .exhibitions {
@@ -429,8 +430,8 @@
         width: 100%;
         position: static;
         top: auto;
-        gap: 8px;
-        margin-bottom: 25px;
+        gap: var(--space-heading);
+        margin-bottom: var(--space-sections);
       }
 
 
@@ -550,6 +551,8 @@
       <!-- LEFT: Following (sticky on desktop) -->
       <section class="exh-following" aria-label="Upcoming exhibitions">
         <p class="exh-following__heading">FOLLOWING</p>
+        <!-- Placeholder dash: delete this line when a real event is added -->
+        <p class="exh-following__event-date">–</p>
         <!-- Future upcoming events go here:
         <div>
           <p class="exh-following__event-name">Event name</p>
