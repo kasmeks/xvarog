@@ -167,6 +167,17 @@
     .archive__caption--right { text-align: right; }
     .archive__caption--left  { text-align: left; }
 
+    /* ── Wide picture: DISTANCES / WHERE WE MEET, full content width (16:9) ── */
+    .archive__item--wide {
+      margin-bottom: calc(var(--col-gap) - 43px);
+    }
+
+    .archive__item--wide img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+    }
+
     /* ── Row hero: FEATHER (left) + FANG (right) ── */
     /* Figma: 981 : 658 columns, equal height (1029), 81px gap */
     .archive__row-hero {
@@ -471,6 +482,8 @@
         padding-top: 40px;
       }
 
+      .archive__item--wide { margin-bottom: 0; }
+
       /* Hero row: stack FEATHER, then FANG */
       .archive__row-hero {
         grid-template-columns: 1fr;
@@ -638,6 +651,19 @@
 
     <!-- Archive content -->
     <main class="archive">
+
+      <!-- Wide picture: DISTANCES / WHERE WE MEET -->
+      <div class="archive__item archive__item--wide">
+        <a href="https://xvarog.com/distances-where-we-meet">
+          <img
+            src="https://kasmeks.github.io/xvarog/images/black-feather-necklace-branch-bust-wide.jpg"
+            alt="DISTANCES / WHERE WE MEET — xvarog 2026"
+          />
+        </a>
+        <p class="archive__caption archive__caption--left">
+          <a href="https://xvarog.com/distances-where-we-meet"><u>DISTANCES / WHERE WE MEET, <span class="year">2026</span></u></a>
+        </p>
+      </div>
 
       <!-- Row hero: FEATHER + FANG -->
       <div class="archive__row-hero">
